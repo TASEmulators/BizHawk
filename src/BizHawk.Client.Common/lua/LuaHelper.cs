@@ -9,8 +9,8 @@ namespace BizHawk.Client.Common
 {
 	public static class LuaExtensions
 	{
-		public static LuaTable EnumerateToLuaTable<T>(this NLuaTableHelper tableHelper, IEnumerable<T> list, int indexFrom = 1)
-			=> tableHelper.ListToTable(list.ToList(), indexFrom);
+		public static LuaTable EnumerateToLuaTable<T>(this NLuaTableHelper tableHelper, IEnumerable<T> list)
+			=> tableHelper.ListToTable(list.ToList());
 
 		/// <remarks>Intended for printing tables to the console</remarks>
 		public static string PrettyPrintShallow(this LuaTable lti)

@@ -70,10 +70,10 @@ namespace BizHawk.Client.Common
 			return new(values, offset: 0, count: cutoff);
 		}
 
-		public LuaTable ListToTable<T>(IReadOnlyList<T> list, int indexFrom = 1)
+		public LuaTable ListToTable<T>(IReadOnlyList<T> list)
 		{
 			var table = CreateTable();
-			for (int i = 0, l = list.Count; i != l; i++) table[indexFrom + i] = list[i];
+			for (int i = 0, l = list.Count; i != l; i++) table[1 + i] = list[i];
 			return table;
 		}
 
