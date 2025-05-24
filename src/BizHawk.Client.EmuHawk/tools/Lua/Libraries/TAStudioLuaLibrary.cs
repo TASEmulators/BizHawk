@@ -193,7 +193,7 @@ namespace BizHawk.Client.EmuHawk
 		[return: LuaZeroIndexed]
 		public LuaTable GetSelection()
 			=> Engaged()
-				? _th.EnumerateToLuaTable(Tastudio.GetSelection(), indexFrom: 0)
+				? _th.EnumerateToLuaTable(Tastudio.GetSelection())
 				: _th.CreateTable();
 
 #pragma warning disable MA0136 // multi-line string literals (passed to `[LuaMethodExample]`, which converts to host newlines)
@@ -459,8 +459,7 @@ namespace BizHawk.Client.EmuHawk
 					table["Frame"] = b.Frame;
 					table["Text"] = b.UserText;
 					return table;
-				}),
-				indexFrom: 0);
+				}));
 		}
 
 		[LuaMethodExample("""

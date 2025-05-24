@@ -58,7 +58,7 @@ namespace BizHawk.Client.Common
 		[LuaMethod("readbyterange", "Reads the address range that starts from address, and is length long. Returns a zero-indexed table containing the read values (an array of bytes.)")]
 		[return: LuaZeroIndexed]
 		public LuaTable ReadByteRange(long addr, int length)
-			=> _th.ListToTable(APIs.Memory.ReadByteRange(addr, length, MainMemName), indexFrom: 0);
+			=> _th.ListToTable(APIs.Memory.ReadByteRange(addr, length, MainMemName));
 
 		[LuaMethodExample("local bytes = mainmemory.read_bytes_as_array(0x100, 30);")]
 		[LuaMethod("read_bytes_as_array", "Reads length bytes starting at addr into an array-like table (1-indexed).")]

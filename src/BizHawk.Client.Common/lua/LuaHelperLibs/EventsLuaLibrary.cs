@@ -333,7 +333,7 @@ namespace BizHawk.Client.Common
 		public LuaTable AvailableScopes()
 		{
 			return DebuggableCore?.MemoryCallbacksAvailable() == true
-				? _th.ListToTable(DebuggableCore.MemoryCallbacks.AvailableScopes, indexFrom: 0)
+				? _th.ListToTable(DebuggableCore.MemoryCallbacks.AvailableScopes)
 				: _th.CreateTable();
 		}
 
