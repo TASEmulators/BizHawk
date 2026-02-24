@@ -3900,6 +3900,8 @@ namespace BizHawk.Client.EmuHawk
 				if (saveMovieResult == TryAgainResult.Canceled) return false;
 			}
 
+			if (Tools.Has<LuaConsole>()) Tools.LuaConsole.OnRomClosing(); // important to do this here before the current `IEmulator` is disposed of
+
 			if (clearSram)
 			{
 				var path = Config.PathEntries.SaveRamAbsolutePath(Game, MovieSession.Movie);
