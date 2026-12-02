@@ -48,13 +48,13 @@ namespace BizHawk.Client.Common
 		}
 
 		[LuaMethod("socketServerSend", "sends a string to the Socket server")]
-		public int SocketServerSend(string SendString)
+		public int SocketServerSend(string sendString)
 		{
 			if (!CheckSocketServer())
 			{
 				return -1;
 			}
-			return APIs.Comm.Sockets.SendString(SendString);
+			return APIs.Comm.Sockets.SendString(sendString);
 		}
 
 		[LuaMethod("socketServerSendBytes", "sends bytes to the Socket server")]

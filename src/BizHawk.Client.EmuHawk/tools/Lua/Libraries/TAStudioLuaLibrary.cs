@@ -482,12 +482,12 @@ namespace BizHawk.Client.EmuHawk
 
 		[LuaMethodExample("local nltasget = tastudio.getbranchinput( \"97021544-2454-4483-824f-47f75e7fcb6a\", 500 );")]
 		[LuaMethod("getbranchinput", "Gets the controller state of the given frame with the given branch identifier")]
-		public LuaTable GetBranchInput(string branchId, int frame)
+		public LuaTable GetBranchInput(string branchID, int frame)
 		{
 			var table = _th.CreateTable();
 			if (!Engaged()) return table;
 
-			var controller = Tastudio.GetBranchInput(branchId, frame);
+			var controller = Tastudio.GetBranchInput(branchID, frame);
 			if (controller == null) return table;
 
 			foreach (var button in controller.Definition.BoolButtons)

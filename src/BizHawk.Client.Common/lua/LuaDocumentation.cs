@@ -258,7 +258,7 @@ namespace BizHawk.Client.Common
 						var p = TypeCleanup(pi.ParameterType);
 						if (pi.GetCustomAttribute<LuaColorParamAttribute>() is not null) p = p.Replace("object", "luacolor");
 						if (pi.GetCustomAttribute<LuaZeroIndexedAttribute>() is not null) p = p.Replace("nluatable", "nluatable0Indexed");
-						p += $" {pi.Name.ToLowerInvariant()}";
+						p += $" {pi.Name}";
 						list.Append(pi.IsOptional
 							? $"[{p} = {DisplayDefaultValue(pi.DefaultValue)}]"
 							: p);
