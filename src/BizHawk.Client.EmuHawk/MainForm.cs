@@ -4474,8 +4474,8 @@ namespace BizHawk.Client.EmuHawk
 			throw new ArgumentException(
 				paramName: nameof(initDir),
 				message: File.Exists(initDir)
-					? $"file picker called with {nameof(initDir)} set to a non-dir"
-					: $"file picker called with {nameof(initDir)} set to a nonexistent path");
+					? $"file picker called with {nameof(initDir)} set to a non-dir \"{initDir}\""
+					: $"file picker called with {nameof(initDir)} set to a nonexistent path \"{initDir}\"");
 #else
 			return File.Exists(initDir) ? Path.GetDirectoryName(initDir) : string.Empty;
 #endif
