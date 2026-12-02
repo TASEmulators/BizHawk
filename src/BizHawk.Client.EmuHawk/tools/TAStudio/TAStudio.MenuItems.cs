@@ -87,9 +87,10 @@ namespace BizHawk.Client.EmuHawk
 			{
 				filename = "";
 			}
+			var initDir = Config!.PathEntries.MovieAbsolutePath();
 			var result = this.ShowFileOpenDialog(
 				filter: MoviesFSFilterSet,
-				initDir: Config!.PathEntries.MovieAbsolutePath(),
+				initDir: initDir,
 				initFileName: filename);
 			if (result is not null) LoadMovieFile(result, askToSave: false);
 		}
