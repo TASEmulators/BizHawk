@@ -18,6 +18,7 @@
 # rundeps
 , gnome-themes-extra
 , gtk2-x11
+, gtk4
 , libgdiplus
 , libGL
 , lua
@@ -76,6 +77,7 @@
 	};
 	genDepsHostTargetFor = { hawkSourceInfo, gtk2-x11' ? getMainOutput gtk2-x11, mono' ? mono }: [
 		gtk2-x11'
+		(getMainOutput gtk4)
 		(getMainOutput libgdiplus)
 		lua
 		mono'

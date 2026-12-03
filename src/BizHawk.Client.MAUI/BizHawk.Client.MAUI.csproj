@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+	</PropertyGroup>
+	<Import Project="../MainSlnCommon.props" />
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Controls" />
+		<ProjectReference Include="$(ProjectDir)../BizHawk.Client.Common/BizHawk.Client.Common.csproj" />
+		<Using Include="Microsoft.Maui" />
+		<Using Include="Microsoft.Maui.Controls" />
+	</ItemGroup>
+</Project>

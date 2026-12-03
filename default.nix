@@ -35,6 +35,7 @@ in {
 , coreutils ? pkgs.coreutils
 , gnome-themes-extra ? pkgs.gnome-themes-extra or pkgs.gnome3.gnome-themes-extra
 , gtk2-x11 ? pkgs.gtk2-x11
+, gtk4 ? pkgs.gtk4
 , kate ? pkgs.kate.overrideAttrs (oldAttrs: {
 	patches = (oldAttrs.patches or []) ++ [ (fetchpatch {
 		url = "https://invent.kde.org/utilities/kate/-/commit/9ddf4f0c9eb3c26a0ab33c862d2b161bcbdc6a6e.patch"; # Fix name of OmniSharp LSP binary
@@ -108,7 +109,7 @@ in {
 			buildDotnetModule fetchpatch fetchzip hardLinkJoin launchScriptsFor makeDesktopItem
 				releaseTagSourceInfos runCommand symlinkJoin writeShellScriptBin
 			git
-			gnome-themes-extra gtk2-x11 libgdiplus libGL lua openal SDL2 udev zstd
+			gnome-themes-extra gtk2-x11 gtk4 libgdiplus libGL lua openal SDL2 udev zstd
 			buildConfig doCheck extraDefines extraDotnetBuildFlags libretroCores;
 		mono = lib.recursiveUpdate { meta.mainProgram = "mono"; } mono;
 		monoBasic = fetchzip {
@@ -152,7 +153,7 @@ in {
 	];
 	latestVersionFrag = lib.head releaseFrags;
 	combined = pp // asmsFromReleaseArtifacts // releasesEmuHawkInstallables // {
-		inherit depsForHistoricalRelease populateHawkSourceInfo releaseTagSourceInfos;
+		inherit depsForHistoricalRelease gtk4 populateHawkSourceInfo releaseTagSourceInfos;
 		inherit (emuhawk-local.assemblies) libretroCores;
 		bizhawkAssemblies = pp.buildAssembliesFor (fillTargetOSDifferences hawkSourceInfoDevBuild);
 		"bizhawkAssemblies-${latestVersionFrag}" = pp.buildAssembliesFor

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+	</PropertyGroup>
+	<Import Project="../MainSlnCommon.props" />
+	<PropertyGroup>
+		<!--
+		<ApplicationId>org.tasvideos.bizhawk.maui_test</ApplicationId>
+		<ApplicationTitle>BizHawk.Client.MAUI</ApplicationTitle>
+		<RootNamespace>BizHawk.Client.MAUI</RootNamespace>
+		-->
+		<OutputPath>$(ProjectDir)bin<!--/$(Configuration)/$(TargetFramework)--></OutputPath>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+		<OutputType>Exe</OutputType>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+		<OutputType>WinExe</OutputType>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Maui.Platforms.Linux.Gtk4.Essentials" />
+		<ProjectReference Include="$(ProjectDir)../BizHawk.Client.MAUI/BizHawk.Client.MAUI.csproj" />
+	</ItemGroup>
+</Project>
