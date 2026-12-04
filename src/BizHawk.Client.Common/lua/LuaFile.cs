@@ -53,6 +53,21 @@ namespace BizHawk.Client.Common
 
 		public void RemoveDisposable(IDisposable disposable) => _disposables.Remove(disposable);
 
+		/// <param name="alsoUnregister">
+		/// <c>LuaConsole.OnRomClosing</c> passes <see langword="true" /> for this so that a subsequent call to <c>LuaConsole.Restart</c>
+		/// doesn't cause those callbacks to run at a point where the core has already been disposed
+		/// </param>
+		public void RunExitCallbacks(bool alsoUnregister)
+		{
+			foreach (NamedLuaFunction func in Functions
+				.Where(l => l.Event == NamedLuaFunction.EVENT_TYPE_ENGINESTOP)
+				.ToList())
+			{
+				func.Call();
+				if (alsoUnregister) Functions.Remove(func);
+			}
+		}
+
 		public bool ShouldKeepRunning()
 		{
 			return _disposables.Exists((d) => d is IKeepFileRunning)
@@ -68,12 +83,7 @@ namespace BizHawk.Client.Common
 
 			State = RunState.Disabled;
 
-			foreach (NamedLuaFunction func in Functions
-				.Where(l => l.Event == NamedLuaFunction.EVENT_TYPE_ENGINESTOP)
-				.ToList())
-			{
-				func.Call();
-			}
+			RunExitCallbacks(alsoUnregister: false);
 			Functions.Clear();
 
 			foreach (IDisposable disposable in _disposables.ToList())
