@@ -670,7 +670,7 @@ namespace BizHawk.Tests.Client.Common.Movie
 			public void LoadStateBinary(BinaryReader reader)
 			{
 				Frame = reader.ReadInt32();
-				reader.Read(PaddingData, 0, PaddingData.Length);
+				_ = reader.Read(PaddingData, 0, PaddingData.Length);
 			}
 
 			public void SaveStateBinary(BinaryWriter writer)

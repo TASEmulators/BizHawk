@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using BizHawk.Emulation.Common;
 
@@ -29,7 +30,8 @@ namespace BizHawk.Emulation.Cores.Consoles.Nintendo.QuickNES
 				throw new InvalidOperationException("Unexpected savestate buffer length!");
 			}
 
-			reader.Read(_saveStateBuff, 0, _saveStateBuff.Length);
+			var numRead = reader.Read(_saveStateBuff, 0, _saveStateBuff.Length);
+			Debug.Assert(numRead == _saveStateBuff.Length, "should read exactly as many bytes as requested");
 			LibQuickNES.ThrowStringError(QN.qn_state_load(Context, _saveStateBuff, _saveStateBuff.Length));
 			// other variables
 			IsLagFrame = reader.ReadBoolean();

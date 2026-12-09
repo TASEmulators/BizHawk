@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 
 using BizHawk.Emulation.Common;
@@ -34,7 +35,8 @@ namespace BizHawk.Emulation.Cores.Calculators.Emu83
 				throw new InvalidOperationException("Savestate buffer size mismatch!");
 			}
 
-			reader.Read(_stateBuf, 0, _stateBuf.Length);
+			var numRead = reader.Read(_stateBuf, 0, _stateBuf.Length);
+			Debug.Assert(numRead == _stateBuf.Length, "should read exactly as many bytes as requested");
 
 			if (!LibEmu83.TI83_LoadState(Context, _stateBuf))
 			{

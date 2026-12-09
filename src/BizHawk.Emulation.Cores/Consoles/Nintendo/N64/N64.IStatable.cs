@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 
 using BizHawk.Emulation.Common;
@@ -38,12 +39,13 @@ namespace BizHawk.Emulation.Cores.Nintendo.N64
 				throw new SavestateSizeMismatchException("Wrong N64 savestate size");
 			}
 
-			reader.Read(SaveStatePrivateBuff, 0, length);
-			byte[] data = SaveStatePrivateBuff;
-
+			var data = new byte[length];
+			var numRead = reader.Read(data, 0, length);
+			Debug.Assert(numRead == length, "should read exactly as many bytes as requested (state)");
 			api.LoadState(data);
 
-			reader.Read(SaveStatePrivateBuff, 0, mupen64plusApi.kSaveramSize);
+			numRead = reader.Read(SaveStatePrivateBuff, 0, mupen64plusApi.kSaveramSize);
+			Debug.Assert(numRead is mupen64plusApi.kSaveramSize, "should read exactly as many bytes as requested (saveram)");
 			api.LoadSaveram(SaveStatePrivateBuff);
 
 			// other variables

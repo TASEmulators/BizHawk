@@ -1,5 +1,6 @@
 ﻿//#define USE_UPSTREAM_STATES // really more for testing due to needing to use these anyways for initial state code. could potentially be used outright for states
 
+using System.Diagnostics;
 using System.IO;
 
 using Newtonsoft.Json;
@@ -61,7 +62,8 @@ namespace BizHawk.Emulation.Cores.Nintendo.Gameboy
 				throw new InvalidOperationException("Savestate buffer size mismatch!");
 			}
 
-			reader.Read(_stateBuf, 0, _stateBuf.Length);
+			var numRead = reader.Read(_stateBuf, 0, _stateBuf.Length);
+			Debug.Assert(numRead == _stateBuf.Length, "should read exactly as many bytes as requested");
 
 #if USE_UPSTREAM_STATES
 			if (!LibGambatte.gambatte_loadstate(GambatteState, _stateBuf, _stateBuf.Length))

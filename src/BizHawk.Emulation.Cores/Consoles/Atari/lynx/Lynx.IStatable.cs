@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using Newtonsoft.Json;
 
@@ -57,7 +58,8 @@ namespace BizHawk.Emulation.Cores.Atari.Lynx
 				throw new InvalidOperationException("Save buffer size mismatch!");
 			}
 
-			reader.Read(_saveBuff, 0, length);
+			var numRead = reader.Read(_saveBuff, 0, length);
+			Debug.Assert(numRead == length, "should read exactly as many bytes as requested");
 			if (!LibLynx.BinStateLoad(Core, _saveBuff, _saveBuff.Length))
 			{
 				throw new InvalidOperationException($"Core's {nameof(LibLynx.BinStateLoad)}() returned false!");

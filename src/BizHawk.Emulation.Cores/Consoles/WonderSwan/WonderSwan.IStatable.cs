@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 
@@ -90,7 +91,8 @@ namespace BizHawk.Emulation.Cores.WonderSwan
 				throw new InvalidOperationException("Save buffer size mismatch!");
 			}
 
-			reader.Read(savebuff, 0, length);
+			var numRead = reader.Read(savebuff, 0, length);
+			Debug.Assert(numRead == length, "should read exactly as many bytes as requested");
 			if (!BizSwan.bizswan_binstateload(Core, savebuff, savebuff.Length))
 			{
 				throw new InvalidOperationException($"{nameof(BizSwan.bizswan_binstateload)}() returned false!");

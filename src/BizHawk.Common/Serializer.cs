@@ -1,6 +1,7 @@
 ﻿#nullable disable
 
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -678,15 +679,10 @@ namespace BizHawk.Common
 			if (IsReader)
 			{
 				var buf = new char[length];
-				if (_isText)
-				{
-					_tr.Read(buf, 0, length);
-				}
-				else
-				{
-					_br.Read(buf, 0, length);
-				}
-
+				var numRead = _isText
+					? _tr.Read(buf, 0, length)
+					: _br.Read(buf, 0, length);
+				Debug.Assert(numRead == length, "should read exactly as many bytes as requested");
 				var len = 0;
 				for (; len < length; len++)
 				{

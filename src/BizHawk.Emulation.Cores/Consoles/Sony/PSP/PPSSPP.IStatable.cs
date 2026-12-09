@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 
 using BizHawk.Emulation.Common;
@@ -38,7 +39,8 @@ namespace BizHawk.Emulation.Cores.Consoles.Sony.PSP
 				_stateBuf = new byte[stateLen];
 			}
 
-			reader.Read(_stateBuf, 0, stateLen);
+			var numRead = reader.Read(_stateBuf, 0, stateLen);
+			Debug.Assert(numRead == stateLen, "should read exactly as many bytes as requested");
 			_libPPSSPP.LoadState(_stateBuf, stateLen);
 
 			// other variables

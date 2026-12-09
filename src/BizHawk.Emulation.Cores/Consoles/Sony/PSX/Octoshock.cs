@@ -11,6 +11,7 @@
 //not exactly user friendly but maybe we can build it from there with a custom UI.. a disk-changer? dunno if that would help
 
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.IO;
 using System.Collections.Generic;
@@ -1039,7 +1040,8 @@ namespace BizHawk.Emulation.Cores.Sony.PSX
 				int length = reader.ReadInt32();
 				if (length != savebuff.Length)
 					throw new InvalidOperationException("Save buffer size mismatch!");
-				reader.Read(savebuff, 0, length);
+				var numRead = reader.Read(savebuff, 0, length);
+				Debug.Assert(numRead == length, "should read exactly as many bytes as requested");
 				int ret = OctoshockDll.shock_StateTransaction(psx, ref transaction);
 				if (ret != OctoshockDll.SHOCK_OK)
 					throw new InvalidOperationException($"{nameof(OctoshockDll.eShockStateTransaction)}.{nameof(OctoshockDll.eShockStateTransaction.BinaryLoad)} returned error!");

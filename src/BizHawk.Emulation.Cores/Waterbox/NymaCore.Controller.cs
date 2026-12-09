@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 
@@ -388,7 +389,8 @@ namespace BizHawk.Emulation.Cores.Waterbox
 			{
 				if (reader.ReadUInt64() != MAGIC || reader.ReadInt32() != _switchPreviousFrame.Length)
 					throw new InvalidOperationException("Savestate corrupted!");
-				reader.Read(_switchPreviousFrame, 0, _switchPreviousFrame.Length);
+				var numRead = reader.Read(_switchPreviousFrame, 0, _switchPreviousFrame.Length);
+				Debug.Assert(numRead == _switchPreviousFrame.Length, "should read exactly as many bytes as requested");
 			}
 		}
 

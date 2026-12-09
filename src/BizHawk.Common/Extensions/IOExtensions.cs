@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 using System.Text;
 
@@ -45,7 +46,8 @@ namespace BizHawk.Common.IOExtensions
 		public static string ReadStringFixedUtf8(this BinaryReader r, int bytes)
 		{
 			var read = new byte[bytes];
-			r.Read(read, 0, bytes);
+			var numRead = r.Read(read, 0, bytes);
+			Debug.Assert(numRead == bytes, "should read exactly as many bytes as requested");
 			return Encoding.UTF8.GetString(read);
 		}
 

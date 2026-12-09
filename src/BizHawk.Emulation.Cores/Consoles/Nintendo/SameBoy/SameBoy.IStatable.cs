@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.IO;
 
 using BizHawk.Emulation.Common;
@@ -40,7 +41,8 @@ namespace BizHawk.Emulation.Cores.Nintendo.Sameboy
 				throw new InvalidOperationException("Savestate buffer size mismatch!");
 			}
 
-			reader.Read(_stateBuf, 0, _stateBuf.Length);
+			var numRead = reader.Read(_stateBuf, 0, _stateBuf.Length);
+			Debug.Assert(numRead == _stateBuf.Length, "should read exactly as many bytes as requested");
 
 			if (LibSameboy.sameboy_loadstate(SameboyState, _stateBuf, _stateBuf.Length))
 			{
