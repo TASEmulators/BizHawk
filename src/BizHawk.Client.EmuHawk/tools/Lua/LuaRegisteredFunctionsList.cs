@@ -81,7 +81,7 @@ namespace BizHawk.Client.EmuHawk
 				foreach (int index in indices)
 				{
 					var guid = FunctionView.Items[index].SubItems[2].Text;
-					Guid.TryParseExact(guid, format: "D", out var parsed);
+					if (!Guid.TryParseExact(guid, format: "D", out var parsed)) parsed = Guid.Empty;
 					AllFunctions.First(nlf => nlf.Guid == parsed).Call();
 				}
 			}
@@ -95,7 +95,7 @@ namespace BizHawk.Client.EmuHawk
 				foreach (int index in indices)
 				{
 					var guid = FunctionView.Items[index].SubItems[2].Text;
-					Guid.TryParseExact(guid, format: "D", out var parsed);
+					if (!Guid.TryParseExact(guid, format: "D", out var parsed)) parsed = Guid.Empty;
 					foreach (LuaFile file in _scriptList)
 					{
 						var nlf = AllFunctions.FirstOrDefault(nlf => nlf.Guid == parsed);
