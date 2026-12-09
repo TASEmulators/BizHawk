@@ -82,11 +82,12 @@ namespace BizHawk.Client.EmuHawk
 					}
 				case ConsoleID.PlayStation:
 					{
-						int GetFileSector(string filename, out int filesize)
+						static int GetFileSector(DiscSectorReader dsr, byte[] buf2048, string filename, out int filesize)
 						{
 							dsr.ReadLBA_2048(16, buf2048, 0);
 							var slashIndex = filename.LastIndexOf('\\');
-							int sector, numSectors;
+							int sector;
+							int numSectors;
 							if (slashIndex < 0)
 							{
 								// get directory record sector
@@ -107,7 +108,7 @@ namespace BizHawk.Client.EmuHawk
 							{
 								// find the directory sector
 								// note this will mutate buf2048 again (but we don't care about the current contents anymore)
-								sector = GetFileSector(filename[..slashIndex], out filesize);
+								sector = GetFileSector(dsr, buf2048, filename[..slashIndex], out filesize);
 								if (sector < 0)
 								{
 									return sector;
@@ -151,7 +152,7 @@ namespace BizHawk.Client.EmuHawk
 						var exePath = "PSX.EXE";
 
 						// find SYSTEM.CNF sector
-						var sector = GetFileSector("SYSTEM.CNF", out _);
+						var sector = GetFileSector(dsr, buf2048, "SYSTEM.CNF", out _);
 						if (sector > 0)
 						{
 							// read SYSTEM.CNF sector
@@ -192,7 +193,7 @@ namespace BizHawk.Client.EmuHawk
 						buffer.AddRange(Encoding.ASCII.GetBytes(exePath));
 
 						// get sector for exe
-						sector = GetFileSector(exePath, out var exeSize);
+						sector = GetFileSector(dsr, buf2048, exePath, out var exeSize);
 						if (sector < 0) break;
 
 						dsr.ReadLBA_2048(sector++, buf2048, 0);
