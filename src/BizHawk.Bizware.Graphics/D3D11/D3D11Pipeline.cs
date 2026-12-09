@@ -126,13 +126,13 @@ namespace BizHawk.Bizware.Graphics
 						PendingBuffers[i] ??= new();
 						if (isVs)
 						{
-							VSConstantBuffers[i] = Device.CreateBuffer(bd);
+							VSConstantBuffers[i] = Device.CreateBuffer(in bd);
 							PendingBuffers[i].VSPendingBuffer = Marshal.AllocCoTaskMem(cbDesc.Size);
 							PendingBuffers[i].VSBufferSize = cbDesc.Size;
 						}
 						else
 						{
-							PSConstantBuffers[i] = Device.CreateBuffer(bd);
+							PSConstantBuffers[i] = Device.CreateBuffer(in bd);
 							PendingBuffers[i].PSPendingBuffer = Marshal.AllocCoTaskMem(cbDesc.Size);
 							PendingBuffers[i].PSBufferSize = cbDesc.Size;
 						}
@@ -234,14 +234,14 @@ namespace BizHawk.Bizware.Graphics
 				if (pb.VSBufferSize > 0)
 				{
 					var bd = new BufferDescription(pb.VSBufferSize, BindFlags.ConstantBuffer, ResourceUsage.Dynamic, CpuAccessFlags.Write);
-					VSConstantBuffers[i] = Device.CreateBuffer(bd);
+					VSConstantBuffers[i] = Device.CreateBuffer(in bd);
 					pb.VSBufferDirty = true;
 				}
 
 				if (pb.PSBufferSize > 0)
 				{
 					var bd = new BufferDescription(pb.PSBufferSize, BindFlags.ConstantBuffer, ResourceUsage.Dynamic, CpuAccessFlags.Write);
-					PSConstantBuffers[i] = Device.CreateBuffer(bd);
+					PSConstantBuffers[i] = Device.CreateBuffer(in bd);
 					pb.PSBufferDirty = true;
 				}
 			}
