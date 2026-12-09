@@ -481,7 +481,7 @@ namespace BizHawk.Emulation.Cores.Components.W65816
 					sb.AppendFormat("{0:X2} ", peek(addr + i));
 				}
 				for (int i = offset; i < 3; i++)
-					sb.AppendFormat("   ");
+					sb.Append("   ");
 			}
 
 			sb.AppendFormat("{0} {1}", ibuf, pbuf);
