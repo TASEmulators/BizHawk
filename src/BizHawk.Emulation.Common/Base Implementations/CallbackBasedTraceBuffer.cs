@@ -27,7 +27,9 @@ namespace BizHawk.Emulation.Common
 			}
 			catch (NotImplementedException)
 			{
+#pragma warning disable MA0054 // no need to include inner exception, it would have been thrown immediately by `GetCpuFlagsAndRegisters`
 				throw new InvalidOperationException($"{nameof(IDebuggable.GetCpuFlagsAndRegisters)} is required");
+#pragma warning restore MA0054
 			}
 
 			Header = header;
