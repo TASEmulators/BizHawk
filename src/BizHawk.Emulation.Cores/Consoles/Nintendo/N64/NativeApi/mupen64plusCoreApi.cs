@@ -596,7 +596,6 @@ namespace BizHawk.Emulation.Cores.Nintendo.N64.NativeApi
 			m64pCoreDoCommandPtr(m64p_command.M64CMD_EXECUTE, 0,
 				Marshal.GetFunctionPointerForDelegate(cb));
 			emulator_running = false;
-			cb.GetType();
 		}
 
 		internal static T GetTypedDelegate<T>(IntPtr lib, string proc) where T : Delegate => (T) Marshal.GetDelegateForFunctionPointer(OSTailoredCode.LinkedLibManager.GetProcAddrOrThrow(lib, proc), typeof(T));
