@@ -1,8 +1,8 @@
 namespace BizHawk.Client.MAUI
 {
-	public class MainPage : ContentPage
+	public sealed class MainPage : ContentPage
 	{
-		private int _count;
+		private int _count = 0;
 
 		public MainPage()
 		{
@@ -43,5 +43,13 @@ namespace BizHawk.Client.MAUI
 				VerticalOptions = LayoutOptions.Center,
 			};
 		}
+
+		public void OnWindowCreated(object? sender, EventArgs args) {}
+
+		public void OnWindowFocusLost(object? sender, EventArgs args) {}
+
+		public void OnWindowFocusRegained(object? sender, EventArgs args) {}
+
+		public void OnWindowClosing(object? sender, EventArgs args) {}
 	}
 }
