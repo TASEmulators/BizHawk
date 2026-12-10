@@ -278,6 +278,9 @@ auto Program::load() -> void {
 	emulator->unload();
 	emulator->load();
 
+	// This needs to occur here after the cartridge has been loaded
+	emulator->synchronize(time());
+
 	// per-game hack overrides
 	auto title = superFamicom.title;
 	auto region = superFamicom.region;
@@ -334,8 +337,6 @@ auto Program::load() -> void {
 }
 
 auto Program::load(uint id, string name, string type, vector<string> options) -> Emulator::Platform::Load {
-	// This needs to occur here rather than snes_init, as callbacks aren't set yet then
-	emulator->synchronize(time());
 
 	if (id == 1)
 	{
