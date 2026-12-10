@@ -3952,21 +3952,26 @@ namespace BizHawk.Client.EmuHawk
 					byte[] saveram = sramService.CloneSaveRam();
 					byte[] sramHash = SHA256.HashData(saveram);
 
-					bool needSave = !sramHash.SequenceEqual(_lastSaveRamHash)
-						&& this.ShowMessageBox2(
+					bool needSave = !sramHash.SequenceEqual(_lastSaveRamHash);
+					if (needSave)
+					{
+						bool? askSaveResult = this.ShowMessageBox3(
 							text: "Flush Save RAM?",
 							caption: "Save?",
 							icon: EMsgBoxIcon.Question);
-					if (needSave)
-					{
-						TryAgainResult saveSramResult = this.DoWithTryAgainBox(() => FlushSaveRAM(), "Failed to save Save RAM.");
-						if (saveSramResult == TryAgainResult.Canceled) return false;
-					}
-					else
-					{
-						// regardless of the reason for not saving here, we delete the autosave file so the user won't be prompted about loading it next time they open the game
-						string normalPath = CurrentlyOpenRomArgs.SaveRamPath ?? Config.PathEntries.SaveRamAbsolutePath(Game);
-						try { File.Delete(MakeSaveRamAutosavePath(normalPath)); } catch { /* nothing */ }
+
+						if (askSaveResult == null) return false;
+						if (askSaveResult == true)
+						{
+							TryAgainResult saveSramResult = this.DoWithTryAgainBox(() => FlushSaveRAM(), "Failed to save Save RAM.");
+							if (saveSramResult == TryAgainResult.Canceled) return false;
+						}
+						else
+						{
+							// regardless of the reason for not saving here, we delete the autosave file so the user won't be prompted about loading it next time they open the game
+							string normalPath = CurrentlyOpenRomArgs.SaveRamPath ?? Config.PathEntries.SaveRamAbsolutePath(Game);
+							try { File.Delete(MakeSaveRamAutosavePath(normalPath)); } catch { /* nothing */ }
+						}
 					}
 				}
 			}
