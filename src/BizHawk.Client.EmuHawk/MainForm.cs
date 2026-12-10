@@ -1964,8 +1964,8 @@ namespace BizHawk.Client.EmuHawk
 					if (!result.IsError)
 					{
 						_lastSaveRamHash = SHA256.HashData(saveram);
+						try { File.Delete(autoPath); } catch { /* nothing */ }
 					}
-					try { File.Delete(autoPath); } catch { /* nothing */ }
 					return result;
 				}
 			}
