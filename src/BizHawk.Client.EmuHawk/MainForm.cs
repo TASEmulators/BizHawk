@@ -11,6 +11,7 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 using System.Security.AccessControl;
+using System.Security.Cryptography;
 using System.Security.Principal;
 using System.IO.Pipes;
 
@@ -1742,7 +1743,7 @@ namespace BizHawk.Client.EmuHawk
 		public int AutoFlushSaveRamIn { get; set; }
 		private bool AutoFlushSaveRamFailed;
 
-		private int _lastSaveRamFlush = -1;
+		private byte[]/*?*/ _lastSaveRamHash = null;
 
 		private void SetStatusBar()
 		{
@@ -1930,6 +1931,7 @@ namespace BizHawk.Client.EmuHawk
 						_ = fs.Read(sram, 0, sram.Length);
 					}
 
+					_lastSaveRamHash = SHA256.HashData(sram);
 					Emulator.AsSaveRam().StoreSaveRam(sram);
 				}
 				catch (IOException e)
@@ -1959,7 +1961,10 @@ namespace BizHawk.Client.EmuHawk
 				else
 				{
 					FileWriteResult result = FileWriter.Write(normalPath, saveram, Config.BackupSaveram ? $"{normalPath}.bak" : null);
-					if (!result.IsError) _lastSaveRamFlush = Emulator.Frame;
+					if (!result.IsError)
+					{
+						_lastSaveRamHash = SHA256.HashData(saveram);
+					}
 					try { File.Delete(autoPath); } catch { /* nothing */ }
 					return result;
 				}
@@ -3767,12 +3772,12 @@ namespace BizHawk.Client.EmuHawk
 					CurrentlyOpenRomArgs = args;
 
 					// Don't load Save Ram if a movie is being loaded
+					_lastSaveRamHash = null;
 					if (!MovieSession.NewMovieQueued)
 					{
 						LoadSaveRam();
 						AutoFlushSaveRamIn = Config.FlushSaveRamFrames;
 					}
-					_lastSaveRamFlush = -1;
 
 					Tools.Restart(Config, Emulator, Game);
 
@@ -3941,20 +3946,25 @@ namespace BizHawk.Client.EmuHawk
 			else if (!_hadMovie)
 			{
 				ISaveRam sramService = Emulator.AsSaveRam();
-				// if (sramService.SaveRamModified) // not a good idea because some core always return true (do any return false negative?)
-				if (sramService != null && _lastSaveRamFlush < Emulator.Frame)
+
+				if (sramService != null)
 				{
-					if (this.ShowMessageBox2(
-						text: "Flsuh Save RAM?",
-						caption: "Save?",
-						icon: EMsgBoxIcon.Question))
+					byte[] saveram = sramService.CloneSaveRam();
+					byte[] sramHash = SHA256.HashData(saveram);
+
+					bool needSave = !sramHash.SequenceEqual(_lastSaveRamHash)
+						&& this.ShowMessageBox2(
+							text: "Flush Save RAM?",
+							caption: "Save?",
+							icon: EMsgBoxIcon.Question);
+					if (needSave)
 					{
 						TryAgainResult saveSramResult = this.DoWithTryAgainBox(() => FlushSaveRAM(), "Failed to save Save RAM.");
 						if (saveSramResult == TryAgainResult.Canceled) return false;
 					}
 					else
 					{
-						// either way, we don't need to keep a backup if the user explicitly said they don't want a save
+						// regardless of the reason for not saving here, we delete the autosave file so the user won't be prompted about loading it next time they open the game
 						string normalPath = CurrentlyOpenRomArgs.SaveRamPath ?? Config.PathEntries.SaveRamAbsolutePath(Game);
 						try { File.Delete(MakeSaveRamAutosavePath(normalPath)); } catch { /* nothing */ }
 					}
