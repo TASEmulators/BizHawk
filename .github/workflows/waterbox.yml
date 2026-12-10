@@ -7,7 +7,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  CC: clang-18
+  CC: clang-21
 
 jobs:
 
@@ -15,13 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v6
-    - name: Install clang 18
+    - name: Install clang 21
       run: wget https://apt.llvm.org/llvm.sh;
           chmod u+x llvm.sh;
-          sudo ./llvm.sh 18;
-          clang-18 --version;
+          sudo ./llvm.sh 21;
+          clang-21 --version;
     - name: Set up env variables
-      run: echo "CLANG_VERSION=$(clang-18 -dumpversion)" >> $GITHUB_ENV;
+      run: echo "CLANG_VERSION=$(clang-21 -dumpversion)" >> $GITHUB_ENV;
           echo "MUSL_COMMIT=$(git rev-parse HEAD:waterbox/musl)" >> $GITHUB_ENV;
     - name: Cache waterbox
       id: cache-waterbox

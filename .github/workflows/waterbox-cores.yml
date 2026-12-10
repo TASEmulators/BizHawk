@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  CC: clang-18
+  CC: clang-21
 
 jobs:
 
@@ -40,11 +40,11 @@ jobs:
            git submodule update --init dsda/core;
            git submodule update --init opera/opera-libretro;
            git submodule update --init --recursive dosbox/dosbox-x;
-    - name: Install clang 18
+    - name: Install clang 21
       run: wget https://apt.llvm.org/llvm.sh;
             chmod u+x llvm.sh;
-            sudo ./llvm.sh 18;
-            clang-18 --version;
+            sudo ./llvm.sh 21;
+            clang-21 --version;
     - name: Download compiled waterbox
       uses: actions/download-artifact@v4
       with:
