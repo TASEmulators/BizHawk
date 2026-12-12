@@ -600,6 +600,20 @@ namespace BizHawk.Client.EmuHawk
 		public void CallStateSaveCallbacks(string userFriendlyStateName)
 			=> LuaImp.CallSaveStateEvent(userFriendlyStateName);
 
+		/// <summary>
+		/// calls any <c>event.onexit</c> (<see cref="NamedLuaFunction.EVENT_TYPE_ENGINESTOP"/>) callbacks registered by any script,
+		/// unregistering them immediately (the script will be restarted imminently and can re-register them)
+		/// </summary>
+		/// <remarks>
+		/// this method is called by <c>MainForm</c> when closing a rom;
+		/// if it wasn't, the subsequent <see cref="Restart"/> would pass execution to these callbacks after the global <see cref="IEmulator"/> has been disposed,
+		/// see <see href="https://github.com/TASEmulators/BizHawk/issues/4629">#4629</see>
+		/// </remarks>
+		public void OnRomClosing()
+		{
+			foreach (var lf in LuaImp.ScriptList) lf.RunExitCallbacks(alsoUnregister: true);
+		}
+
 		protected override void UpdateBefore()
 		{
 			if (LuaImp.IsUpdateSupressed)
