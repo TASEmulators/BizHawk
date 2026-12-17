@@ -137,26 +137,24 @@ namespace BizHawk.Emulation.Cores.Atari.A7800Hawk
 				// check if the game uses pokey or RAM
 				if (dict.TryGetValue("RAM", out var cartRAMStr))
 				{
-					int.TryParse(cartRAMStr, out cart_RAM);
+					if (!int.TryParse(cartRAMStr, out cart_RAM)) cart_RAM = 0;
 				}
 
 				if (dict.TryGetValue("Pokey", out var pokeyStr))
 				{
-					bool.TryParse(pokeyStr, out is_pokey);
+					if (!bool.TryParse(pokeyStr, out is_pokey)) is_pokey = false;
 				}
 
 				if (dict.TryGetValue("Pokey_450", out var pokey450Str))
 				{
-					bool.TryParse(pokey450Str, out is_pokey_450);
+					if (!bool.TryParse(pokey450Str, out is_pokey_450)) is_pokey_450 = false;
 				}
 
 				// some games will not function with the high score bios
 				// if such a game is being played, tell the user and disable it
 				if (dict.TryGetValue("No_HS", out var noHSStr))
 				{
-					bool.TryParse(noHSStr, out var no_hs);
-
-					if (no_hs)
+					if (bool.TryParse(noHSStr, out var no_hs) && no_hs)
 					{
 						Console.WriteLine("This game is incompatible with the High Score BIOS, disabling it");
 						highscoreBios = null;

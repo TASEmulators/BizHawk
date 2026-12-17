@@ -41,8 +41,7 @@ namespace BizHawk.Emulation.Cores.Intellivision
 			var gi = Database.CheckDatabase(SHA1Checksum.ComputePrefixedHex(rom));
 			if (gi != null && !gi.GetOptions().TryGetValue("board", out s_mapper)) { throw new Exception("INTV gamedb entries must have a board identifier!"); }
 			if (gi == null && (rom.Length % 1024) != 0) { throw new Exception("Game is of unusual size but no header entry present and hash not in game db."); }
-			_mapper = 0;
-			int.TryParse(s_mapper, out _mapper);
+			if (!int.TryParse(s_mapper, out _mapper)) _mapper = 0;
 
 			return rom.Length;
 		}
