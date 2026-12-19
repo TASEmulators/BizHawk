@@ -8,8 +8,9 @@ namespace BizHawk.Emulation.Cores.Computers.Doom
 	{
 		public static ControllerDefinition CreateControllerDefinition(DoomSyncSettings settings)
 		{
-			var controller = new ControllerDefinition("Doom Controller");
-			var longtics = settings.TurningResolution == TurningResolution.Longtics;
+			var controller  = new ControllerDefinition("Doom Controller");
+			var longtics    = settings.TurningResolution == TurningResolution.Longtics;
+			var weaponRange = settings.CompatibilityLevel < CompatibilityLevel.Boom_Compatibility ? 7 : 9;
 
 			for (int port = 1; port <= 4; port++)
 			{
@@ -29,7 +30,7 @@ namespace BizHawk.Emulation.Cores.Computers.Doom
 					}
 
 					controller
-						.AddAxis($"P{port} Weapon Select",  0.RangeTo(7), 0)
+						.AddAxis($"P{port} Weapon",  0.RangeTo(weaponRange), 0)
 						.AddAxis($"P{port} Mouse Run", (-128).RangeTo(127), 0)
 						// current max raw mouse delta is 180
 						.AddAxis($"P{port} Mouse Turn", (longtics ? -180 : -128)
@@ -54,10 +55,10 @@ namespace BizHawk.Emulation.Cores.Computers.Doom
 						$"P{port} Strafe Right",
 						$"P{port} Run",
 						$"P{port} Strafe",
-						$"P{port} Weapon Select 1",
-						$"P{port} Weapon Select 2",
-						$"P{port} Weapon Select 3",
-						$"P{port} Weapon Select 4",
+						$"P{port} Weapon 1",
+						$"P{port} Weapon 2",
+						$"P{port} Weapon 3",
+						$"P{port} Weapon 4",
 					]);
 
 					if (settings.InputFormat is ControllerType.Hexen)
@@ -70,9 +71,17 @@ namespace BizHawk.Emulation.Cores.Computers.Doom
 					else
 					{
 						controller.BoolButtons.AddRange([
-							$"P{port} Weapon Select 5",
-							$"P{port} Weapon Select 6",
-							$"P{port} Weapon Select 7",
+							$"P{port} Weapon 5",
+							$"P{port} Weapon 6",
+							$"P{port} Weapon 7",
+						]);
+					}
+
+					if (settings.CompatibilityLevel >= CompatibilityLevel.Boom_Compatibility)
+					{
+						controller.BoolButtons.AddRange([
+							$"P{port} Weapon 8",
+							$"P{port} Weapon 9",
 						]);
 					}
 

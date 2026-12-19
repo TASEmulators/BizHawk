@@ -51,6 +51,7 @@ namespace BizHawk.Client.Common
 			var fastMonsters      = false;
 			var noMonsters        = false;
 			var rngSeed           = 1993U;
+			var weaponMask        = LibDSDA.Buttons.WeaponMask;
 
 			Result.Movie.HeaderEntries[HeaderKeys.Core] = CoreNames.DSDA;
 			Result.Movie.SystemID = VSystemID.Raw.Doom;
@@ -220,8 +221,9 @@ namespace BizHawk.Client.Common
 				&& version >= DemoVersion.Boom_2_00)
 			{
 				const int FUTURE_MAXPLAYERS = 32;
-				const int g_maxplayers = 4;
-				i += FUTURE_MAXPLAYERS - g_maxplayers;
+				const int g_maxplayers      = 4;
+				i                          += FUTURE_MAXPLAYERS - g_maxplayers;
+				weaponMask                 += 0b0000_0000_0100_0000;
 			}
 
 			Result.Movie.SyncSettingsJson = ConfigService.SaveWithType(syncSettings);
@@ -248,9 +250,9 @@ namespace BizHawk.Client.Common
 				var changeWeapon            = (buttons & LibDSDA.Buttons.ChangeWeapon) is not 0;
 
 				var weapon = changeWeapon
-					? (((int)(buttons & LibDSDA.Buttons.WeaponMask) >> 3) + 1)
+					? (((int)(buttons & weaponMask) >> 3) + 1)
 					: 0;
-				controller.AcceptNewAxis($"P{port} Weapon Select", weapon);
+				controller.AcceptNewAxis($"P{port} Weapon", weapon);
 			}
 
 			do

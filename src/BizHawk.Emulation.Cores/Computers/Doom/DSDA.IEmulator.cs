@@ -96,7 +96,7 @@ namespace BizHawk.Emulation.Cores.Computers.Doom
 					// initial axis read
 					players[i].RunSpeed      = controller.AxisValue($"P{port} Run Speed");
 					players[i].StrafingSpeed = controller.AxisValue($"P{port} Strafe Speed");
-					players[i].WeaponSelect  = controller.AxisValue($"P{port} Weapon Select");
+					players[i].WeaponSelect  = controller.AxisValue($"P{port} Weapon");
 					if (players[i].WeaponSelect > 0)
 					{
 						players[i].Buttons = LibDSDA.Buttons.ChangeWeapon;
@@ -110,11 +110,11 @@ namespace BizHawk.Emulation.Cores.Computers.Doom
 					}
 
 					// override weapon axis based on buttons
-					var weaponRange = controller.Definition.Axes[$"P{port} Weapon Select"].Range;
+					var weaponRange = controller.Definition.Axes[$"P{port} Weapon"].Range;
 					for (var unit = weaponRange.Start; unit <= weaponRange.EndInclusive; unit++)
 					{
 						// if several weapon buttons are pressed, higher overrides lower
-						if (controller.IsPressed($"P{port} Weapon Select {unit}"))
+						if (controller.IsPressed($"P{port} Weapon {unit}"))
 						{
 							players[i].WeaponSelect = unit;
 							players[i].Buttons |= LibDSDA.Buttons.ChangeWeapon;

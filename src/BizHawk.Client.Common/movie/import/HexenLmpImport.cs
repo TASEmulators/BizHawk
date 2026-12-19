@@ -62,7 +62,7 @@ namespace BizHawk.Client.Common
 				var weapon = changeWeapon
 					? (((int)(buttons & LibDSDA.Buttons.WeaponMask) >> 3) + 1)
 					: 0;
-				controller.AcceptNewAxis(port + "Weapon Select", weapon);
+				controller.AcceptNewAxis(port + "Weapon", weapon);
 
 				var flylook = unchecked((sbyte) input[i++]);
 				var look = flylook & 15; if (look > 8) look -= 16;
