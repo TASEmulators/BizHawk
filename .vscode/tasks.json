@@ -4,7 +4,7 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "build",
+			"label": "build debug",
 			"command": "dotnet",
 			"type": "shell",
 			"args": [
@@ -19,6 +19,21 @@
 				"reveal": "silent"
 			},
 			"problemMatcher": "$msCompile"
+		},
+		{
+			"label": "build release",
+			"command": "dotnet",
+			"type": "shell",
+			"args": [
+				"build",
+				"-c", "Release"
+			],
+			"group": "build",
+			"presentation": {
+				"reveal": "silent"
+			},
+			"problemMatcher": "$msCompile"
 		}
+
 	]
 }

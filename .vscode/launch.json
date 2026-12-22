@@ -8,7 +8,7 @@
 			"name": ".NET Launch (console)",
 			"type": "clr",
 			"request": "launch",
-			"preLaunchTask": "build",
+			"preLaunchTask": "build debug",
 			"program": "${workspaceFolder}/output/EmuHawk.exe",
 			"args": [],
 			"cwd": "${workspaceFolder}/output",
