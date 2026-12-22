@@ -397,10 +397,10 @@ namespace BizHawk.Emulation.Cores.Computers.Doom
 			// but for 426x240 the core will also stretch the status bar
 			// because it's just below some threshold in its aspect heuristics.
 			// so we add 2 pixels to it (to keep it even), while 426x256 already works fine
-			[ new(320, 200) ],
-			[ new(428, 240), new(854, 480), new(1280, 720) ],
-			[ new(426, 256), new(854, 512), new(1280, 768) ],
-			[ new(320, 240) ],
+			[ new(320, 200) ],                                // native
+			[ new(428, 240), new(854, 480), new(1280, 720) ], // 16:9
+			[ new(426, 256), new(854, 512), new(1280, 768) ], // 16:10
+			[ new(320, 240) ],                                // 4:3
 		];
 
 		private string _iwadName = "";
