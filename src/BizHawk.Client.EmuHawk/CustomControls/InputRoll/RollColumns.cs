@@ -10,7 +10,7 @@ namespace BizHawk.Client.EmuHawk
 	public class RollColumns : List<RollColumn>
 	{
 		public RollColumn? this[string name]
-			=> this.SingleOrDefault(column => column.Name == name);
+			=> this.FirstOrDefault(column => column.Name == name);
 
 		public IEnumerable<RollColumn> VisibleColumns => this.Where(c => c.Visible);
 

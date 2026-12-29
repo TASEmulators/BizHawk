@@ -1,9 +1,11 @@
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
 
 using BizHawk.Common;
+using BizHawk.Common.CollectionExtensions;
 using BizHawk.Common.IOExtensions;
 using BizHawk.Common.StringExtensions;
 using BizHawk.Emulation.Common;
@@ -398,8 +400,8 @@ namespace BizHawk.Client.Common
 			IReadOnlyCollection<CoreInventory.Core> cores;
 			if (forcedCoreName != null)
 			{
-				var singleCore = CoreInventory.Instance.GetCores(cip.Game.System).SingleOrDefault(c => c.Name == forcedCoreName);
-				cores = singleCore != null ? new[] { singleCore } : Array.Empty<CoreInventory.Core>();
+				cores = CoreInventory.Instance.GetCores(cip.Game.System).Where(c => c.Name == forcedCoreName).ToArray();
+				Debug.Assert(cores.Count <= 1, $"multiple {cip.Game.System} cores named \"{forcedCoreName}\"?");
 			}
 			else
 			{
@@ -619,7 +621,7 @@ namespace BizHawk.Client.Common
 				var soleCueSiblingPath = Directory.EnumerateFiles(Path.GetDirectoryName(binFilePath))
 					.Where(static s => s.EndsWithOrdinal(FILE_EXT_CUE))
 					.Except([ hfMatching.Name ]) // seen but denied by user; don't prompt for the same file again
-					.SingleOrDefault();
+					.DefaultUnlessSingleton(defaultValue: null);
 				HawkFile hfSoleSibling = soleCueSiblingPath is null ? null : new(soleCueSiblingPath);
 				if (hfSoleSibling is { Exists: true })
 				{

@@ -25,6 +25,8 @@ M:System.Diagnostics.Debug.WriteLine(System.String);use Util.DebugWriteLine (fir
 M:System.Diagnostics.Trace.Assert(System.Boolean);include a unique message
 M:System.Diagnostics.Trace.Assert(System.Boolean,System.String);just do the check and throw a specific exception
 M:System.IO.Directory.Exists;just make the read/write/delete call you were going to make, optionally catching DirectoryNotFoundException
+M:System.Linq.Enumerable.SingleOrDefault``1(System.Collections.Generic.IEnumerable{``0});use DefaultUnlessSingleton (or FirstOrDefault if length ≥ 2 really doesn't matter)
+M:System.Linq.Enumerable.SingleOrDefault``1(System.Collections.Generic.IEnumerable{``0},System.Func{``0,System.Boolean});use DefaultUnlessSingleton (or FirstOrDefault if length ≥ 2 really doesn't matter)
 M:System.Random.#ctor;this is a source of nondeterminism
 M:System.String.GetHashCode;use StableStringHash extension
 P:System.StringComparer.InvariantCultureIgnoreCase;use OrdinalIgnoreCase

@@ -139,8 +139,7 @@ namespace BizHawk.Emulation.Cores.Nintendo.GBA
 
 		public void Remove(MemoryCallbackDelegate action)
 		{
-			var cbToRemove = _callbacks.SingleOrDefault(container => container.Callback.Callback == action);
-
+			var cbToRemove = _callbacks.Find(container => container.Callback.Callback == action);
 			if (cbToRemove != null)
 			{
 				Remove(cbToRemove);
@@ -149,8 +148,7 @@ namespace BizHawk.Emulation.Cores.Nintendo.GBA
 
 		public void Remove(IMemoryCallback item)
 		{
-			var cbToRemove = _callbacks.SingleOrDefault(container => container.Callback == item);
-
+			var cbToRemove = _callbacks.Find(container => container.Callback == item);
 			if (cbToRemove != null)
 			{
 				Remove(cbToRemove);

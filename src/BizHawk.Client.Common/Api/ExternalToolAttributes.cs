@@ -116,6 +116,8 @@ namespace BizHawk.Client.Common
 			=> Name = name;
 
 		public class MissingException : Exception {}
+
+		public class MultipleClassesException : Exception {}
 	}
 
 	[AttributeUsage(AttributeTargets.Class)]

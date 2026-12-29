@@ -108,6 +108,26 @@ namespace BizHawk.Tests.Common.CollectionExtensions
 		}
 
 		[TestMethod]
+		public void TestDefaultUnlessSingleton()
+		{
+			Assert.AreEqual("def", Enumerable.Empty<string>().DefaultUnlessSingleton("def"), "[ ].DefaultUnlessSingleton(\"def\")");
+			Assert.AreEqual("A", new[] { "A" }.DefaultUnlessSingleton("def"), "[ \"A\" ].DefaultUnlessSingleton(\"def\")");
+			Assert.AreEqual("def", new[] { "A", "B" }.DefaultUnlessSingleton("def"), "[ \"A\", \"B\" ].DefaultUnlessSingleton(\"def\")");
+
+			Assert.AreEqual(99, Enumerable.Empty<int>().DefaultUnlessSingleton(99), "[ ].DefaultUnlessSingleton(99)");
+			Assert.AreEqual(1, new[] { 1 }.DefaultUnlessSingleton(99), "[ 1 ].DefaultUnlessSingleton(99)");
+			Assert.AreEqual(99, new[] { 1, 2 }.DefaultUnlessSingleton(99), "[ 1, 2 ].DefaultUnlessSingleton(99)");
+
+#pragma warning disable RS0030 // doesn't matter if these change between test suite runs
+			var aGuid = Guid.NewGuid();
+			var anotherGuid = Guid.NewGuid();
+#pragma warning restore RS0030
+			Assert.AreEqual(Guid.Empty, Enumerable.Empty<Guid>().DefaultUnlessSingleton(Guid.Empty), "[ ].DefaultUnlessSingleton(Guid.Empty)");
+			Assert.AreEqual(aGuid, new[] { aGuid }.DefaultUnlessSingleton(Guid.Empty), "[ Guid(1) ].DefaultUnlessSingleton(Guid.Empty)");
+			Assert.AreEqual(Guid.Empty, new[] { aGuid, anotherGuid }.DefaultUnlessSingleton(Guid.Empty), "[ Guid(1), Guid(2) ].DefaultUnlessSingleton(Guid.Empty)");
+		}
+
+		[TestMethod]
 		public void TestFirstOrExplicitDefault()
 		{
 			Assert.AreEqual("def", Enumerable.Empty<string>().FirstOrDefault(defaultValue: "def"), "[ ].FirstOrDefault(\"def\")");

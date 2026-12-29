@@ -317,6 +317,17 @@ namespace BizHawk.Common.CollectionExtensions
 				? countable.Count == n
 				: collection.Take(n + 1).Count() == n;
 
+		public static T? DefaultUnlessSingleton<T>(this IEnumerable<T> source, T? defaultValue)
+		{
+			using var iter = source.GetEnumerator();
+			if (!iter.MoveNext()) return defaultValue;
+			var first = iter.Current;
+			return iter.MoveNext() ? defaultValue : first;
+		}
+
+		public static T? DefaultUnlessSingleton<T>(this IEnumerable<T> source)
+			=> source.DefaultUnlessSingleton(defaultValue: default);
+
 		[MethodImpl(MethodImplOptions.AggressiveInlining)]
 		public static void Fill<T>(this T[] array, T value)
 			=> array.AsSpan().Fill(value);

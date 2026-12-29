@@ -109,9 +109,10 @@ namespace BizHawk.Emulation.Common
 			_mayPutCoreSettings = mayPutCoreSettings;
 			_mayPutCoreSyncSettings = mayPutCoreSyncSettings;
 
-			var settableType = emulator.ServiceProvider.AvailableServices
-				.SingleOrDefault(t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(ISettable<,>));
-			if (settableType == null)
+			var matches = emulator.ServiceProvider.AvailableServices
+				.Where(static t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(ISettable<,>));
+//			Debug.Assert(matches.Count <= 1, $"core implements `ISettable<S, SS>` for multiple type argument pairs `(S, SS)`: {emulator.Attributes().CoreName} (`{emulator.GetType().FullName}`)"); // this isn't something you can do accidentally (you would need to use the syntax for explicit implementing members), so not worth checking
+			if (matches.FirstOrDefault() is not Type settableType)
 			{
 				HasSettings = false;
 				HasSyncSettings = false;

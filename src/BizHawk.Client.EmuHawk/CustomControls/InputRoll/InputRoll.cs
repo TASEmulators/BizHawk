@@ -155,8 +155,7 @@ namespace BizHawk.Client.EmuHawk
 
 		public void ExpandColumnToFitText(string columnName, string text)
 		{
-			var column = AllColumns.SingleOrDefault(c => c.Name == columnName);
-			if (column != null)
+			if (AllColumns[columnName] is RollColumn column)
 			{
 				int strLength = GetCellWidthForText(text);
 				if (column.ScaledWidth < strLength)

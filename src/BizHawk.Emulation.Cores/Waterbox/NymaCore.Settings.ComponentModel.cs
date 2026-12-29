@@ -188,6 +188,9 @@ namespace BizHawk.Emulation.Cores.Waterbox
 
 		private class MyTypeConverter : TypeConverter
 		{
+			private EnumValueT DefaultEnum
+				=> field ??= ValidSettingEnums.Single(d => d.Value == Setting.DefaultValue);
+
 			public SettingT Setting { get; set; }
 			// Mednafen includes extra fallback aliases of enums that are nameless, just one way value aliases.
 			// They confuse our code and are not needed here.
@@ -198,19 +201,16 @@ namespace BizHawk.Emulation.Cores.Waterbox
 			public override bool CanConvertTo(ITypeDescriptorContext context, Type destinationType) => destinationType == typeof(string);
 			public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
 			{
-				return ValidSettingEnums
-					.SingleOrDefault(d => d.Name == (string)value)
+				var targetName = (string) value;
+				return ValidSettingEnums.FirstOrDefault(d => d.Name == targetName)
 					?.Value
 					?? Setting.DefaultValue;
 			}
 			public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
 			{
-				return ValidSettingEnums
-					.SingleOrDefault(d => d.Value == (string)value)
-					?.Name
-					?? ValidSettingEnums
-					.Single(d => d.Value == Setting.DefaultValue)
-					.Name;
+				var targetVal = (string) value;
+				return ValidSettingEnums.Where(d => d.Value == targetVal)
+					.DefaultUnlessSingleton(defaultValue: DefaultEnum).Name;
 			}
 
 			public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context) => new StandardValuesCollection(
@@ -359,25 +359,25 @@ namespace BizHawk.Emulation.Cores.Waterbox
 
 		private class MyTypeConverter : TypeConverter
 		{
+			private Device DefaultDevice
+				=> field ??= Port.AllowedDevices.Single(d => d.SettingValue == Port.DefaultSettingsValue);
+
 			public Port Port { get; set; }
 
 			public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType) => sourceType == typeof(string);
 			public override bool CanConvertTo(ITypeDescriptorContext context, Type destinationType) => destinationType == typeof(string);
 			public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
 			{
-				return Port.AllowedDevices
-					.SingleOrDefault(d => d.Name == (string)value)
+				var targetName = (string) value;
+				return Port.AllowedDevices.Find(d => d.Name == targetName)
 					?.SettingValue
 					?? Port.DefaultSettingsValue;
 			}
 			public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
 			{
-				return Port.AllowedDevices
-					.SingleOrDefault(d => d.SettingValue == (string)value)
-					?.Name
-					?? Port.AllowedDevices
-					.Single(d => d.SettingValue == Port.DefaultSettingsValue)
-					.Name;
+				var targetVal = (string) value;
+				return Port.AllowedDevices.Where(d => d.SettingValue == targetVal)
+					.DefaultUnlessSingleton(defaultValue: DefaultDevice).Name;
 			}
 
 			public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context) => new StandardValuesCollection(

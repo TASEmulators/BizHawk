@@ -5,6 +5,7 @@ using System.Linq;
 using System.Reflection;
 
 using BizHawk.Common;
+using BizHawk.Common.CollectionExtensions;
 
 using static BizHawk.Emulation.Cores.Arcades.MAME.MAME;
 
@@ -146,7 +147,11 @@ namespace BizHawk.Emulation.Cores.Arcades.MAME
 			public override StandardValuesCollection GetStandardValues(ITypeDescriptorContext context)
 				=> new(Setting.Options.Select(e => e.Key).ToList());
 			public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
-				=> Setting.Options.SingleOrDefault(d => d.Value == (string)value).Key ?? Setting.DefaultValue;
+			{
+				var targetVal = (string) value;
+				return Setting.Options.Where(d => d.Value == targetVal)
+					.DefaultUnlessSingleton(defaultValue: new(null, null)).Key ?? Setting.DefaultValue;
+			}
 			public override object ConvertTo(ITypeDescriptorContext context, CultureInfo culture, object value, Type destinationType)
 				=> Setting.Options[(string)value] ?? Setting.Options[Setting.DefaultValue];
 		}

@@ -22,9 +22,10 @@ namespace BizHawk.Client.Common
 		public ConfigSettingsAdapter(Config config)
 		{
 			_config = config;
-			var settableType = typeof(T).GetInterfaces()
-				.SingleOrDefault(t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(ISettable<,>));
-			if (settableType == null)
+			var matches = typeof(T).GetInterfaces()
+				.Where(static t => t.IsGenericType && t.GetGenericTypeDefinition() == typeof(ISettable<,>));
+//			Debug.Assert(matches.Count <= 1, $"core implements `ISettable<S, SS>` for multiple type argument pairs `(S, SS)`: {emulator.Attributes().CoreName} (`{emulator.GetType().FullName}`)"); // this isn't something you can do accidentally (you would need to use the syntax for explicit implementing members), so not worth checking
+			if (matches.FirstOrDefault() is not Type settableType)
 			{
 				_typeS = typeof(object);
 				_typeSS = typeof(object);

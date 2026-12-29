@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.Linq;
 
 using BizHawk.Common;
+using BizHawk.Common.CollectionExtensions;
 using BizHawk.Common.StringExtensions;
 using BizHawk.Emulation.Common;
 
@@ -109,8 +110,8 @@ namespace BizHawk.Emulation.Cores.Arcades.MAME
 		{
 			foreach (var setting in _syncSettings.DriverSettings)
 			{
-				var s = CurrentDriverSettings.SingleOrDefault(s => s.LookupKey == setting.Key);
-
+				var s = CurrentDriverSettings.Where(s => s.LookupKey == setting.Key)
+					.DefaultUnlessSingleton(defaultValue: default);
 				if (s?.Type is SettingType.DIPSWITCH)
 				{
 					_core.mame_lua_execute($"{ s.LuaCode }.user_value = { setting.Value }");

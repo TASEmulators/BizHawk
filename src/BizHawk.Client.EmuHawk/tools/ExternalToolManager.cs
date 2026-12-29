@@ -141,9 +141,12 @@ namespace BizHawk.Client.EmuHawk
 				{
 					return Fail("it doesn't reference a BizHawk assembly");
 				}
-				var entryPoint = externalToolFile.GetTypes()
-					.SingleOrDefault(t => typeof(IExternalToolForm).IsAssignableFrom(t) && t.GetCustomAttributes().OfType<ExternalToolAttribute>().Any());
-				if (entryPoint == null) throw new ExternalToolAttribute.MissingException();
+				var entryPoints = externalToolFile.GetTypes()
+					.Where(static t => typeof(IExternalToolForm).IsAssignableFrom(t) && t.GetCustomAttributes().OfType<ExternalToolAttribute>().Any())
+					.ToList();
+				if (entryPoints.Count >= 2) throw new ExternalToolAttribute.MultipleClassesException();
+				if (entryPoints.Count is 0) throw new ExternalToolAttribute.MissingException();
+				var entryPoint = entryPoints[0];
 
 				var allAttrs = entryPoint.GetCustomAttributes().ToList();
 				var applicabilityAttrs = allAttrs.OfType<ExternalToolApplicabilityAttributeBase>().ToList();

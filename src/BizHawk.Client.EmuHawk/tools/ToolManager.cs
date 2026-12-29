@@ -823,7 +823,7 @@ namespace BizHawk.Client.EmuHawk
 			}
 			if (!PossibleToolTypeNames.Contains(tool.AssemblyQualifiedName) && !_extToolManager.PossibleExtToolTypeNames.Contains(tool.AssemblyQualifiedName)) return false; // not a tool
 
-			ToolAttribute attr = tool.GetCustomAttributes(false).OfType<ToolAttribute>().SingleOrDefault();
+			var attr = tool.GetCustomAttributes(inherit: false).OfType<ToolAttribute>().FirstOrDefault();
 			if (attr == null)
 			{
 				return true; // no ToolAttribute on given type -> assumed all supported
