@@ -321,6 +321,18 @@ namespace BizHawk.Common.CollectionExtensions
 		public static void Fill<T>(this T[] array, T value)
 			=> array.AsSpan().Fill(value);
 
+		/// <inheritdoc cref="List{T}.FindIndex(Predicate{T})"/>
+		/// <remarks>
+		/// (This is an extension method which reimplements <see cref="List{T}.FindIndex(Predicate{T})"/> for other <see cref="IList{T}">collections</see>.
+		/// It defers to the existing <see cref="List{T}.FindIndex(Predicate{T})">FindIndex</see> if the receiver's type is <see cref="List{T}"/> or a subtype.)
+		/// </remarks>
+		public static int FindIndex<T>(this IList<T> list, Predicate<T> match)
+		{
+			if (list is List<T> listImpl) return listImpl.FindIndex(match);
+			for (int i = 0, l = list.Count; i < l; i++) if (match(list[i])) return i;
+			return -1;
+		}
+
 #if !NET6_0_OR_GREATER
 		public static T FirstOrDefault<T>(this IEnumerable<T> source, Func<T, bool> predicate, T defaultValue)
 			=> source.Where(predicate).FirstOrDefault(defaultValue);

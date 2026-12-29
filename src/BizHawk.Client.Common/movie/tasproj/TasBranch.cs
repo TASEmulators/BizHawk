@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 
 using Newtonsoft.Json;
 
@@ -296,15 +295,6 @@ namespace BizHawk.Client.Common
 			}
 
 			return index;
-		}
-
-		// TODO: stop relying on the index value of a branch
-		public static int IndexOfHash(this IList<TasBranch> list, Guid uuid)
-		{
-			var branch = list.SingleOrDefault(b => b.Uuid == uuid);
-			return branch == null
-				? -1
-				: list.IndexOf(branch);
 		}
 	}
 }

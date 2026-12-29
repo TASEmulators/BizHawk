@@ -615,7 +615,7 @@ namespace BizHawk.Client.EmuHawk
 					: Branches[Branches.Current].Uuid;
 
 				Branches.Swap(e.DroppedCell.RowIndex.Value, e.TargetCell.RowIndex.Value);
-				int newIndex = Branches.IndexOfHash(guid);
+				var newIndex = Branches.FindIndex(b => b.Uuid == guid); //TODO stop relying on the index value of a branch
 				Branches.Current = newIndex;
 				BranchView.DeselectAll();
 				Select(newIndex, true);
