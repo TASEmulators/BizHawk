@@ -321,6 +321,17 @@ namespace BizHawk.Common.CollectionExtensions
 		public static void Fill<T>(this T[] array, T value)
 			=> array.AsSpan().Fill(value);
 
+#if !NET6_0_OR_GREATER
+		public static T FirstOrDefault<T>(this IEnumerable<T> source, Func<T, bool> predicate, T defaultValue)
+			=> source.Where(predicate).FirstOrDefault(defaultValue);
+
+		public static T FirstOrDefault<T>(this IEnumerable<T> source, T defaultValue)
+		{
+			using var iter = source.GetEnumerator();
+			return iter.MoveNext() ? iter.Current : defaultValue;
+		}
+#endif
+
 		/// <summary>
 		/// Returns the value at <paramref name="key"/>.
 		/// If the key is not present, stores the result of <c>defaultValue(key)</c> in the dict, and then returns that.

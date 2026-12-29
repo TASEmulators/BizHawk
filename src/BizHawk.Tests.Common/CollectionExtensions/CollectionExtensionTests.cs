@@ -108,6 +108,20 @@ namespace BizHawk.Tests.Common.CollectionExtensions
 		}
 
 		[TestMethod]
+		public void TestFirstOrExplicitDefault()
+		{
+			Assert.AreEqual("def", Enumerable.Empty<string>().FirstOrDefault(defaultValue: "def"), "[ ].FirstOrDefault(\"def\")");
+			Assert.AreEqual("A", new[] { "A" }.FirstOrDefault(defaultValue: "def"), "[ \"A\" ].FirstOrDefault(\"def\")");
+			Assert.AreEqual("A", new[] { "A", "B" }.FirstOrDefault(defaultValue: "def"), "[ \"A\", \"B\" ].FirstOrDefault(\"def\")");
+			Assert.AreEqual("def", new[] { "A", "B" }.FirstOrDefault(static s => s.Length % 2 is 0, defaultValue: "def"), "[ \"A\", \"B\" ].FirstOrDefault(isEvenLength, \"def\")");
+
+			Assert.AreEqual(99, Enumerable.Empty<int>().FirstOrDefault(defaultValue: 99), "[ ].FirstOrDefault(99)");
+			Assert.AreEqual(1, new[] { 1 }.FirstOrDefault(defaultValue: 99), "[ 1 ].FirstOrDefault(99)");
+			Assert.AreEqual(1, new[] { 1, 2 }.FirstOrDefault(defaultValue: 99), "[ 1, 2 ].FirstOrDefault(99)");
+			Assert.AreEqual(2, new[] { 1, 2 }.FirstOrDefault(static n => n % 2 is 0, defaultValue: 99), "[ 1, 2 ].FirstOrDefault(isEven, 99)");
+		}
+
+		[TestMethod]
 		public void TestLowerBoundBinarySearch()
 		{
 			List<string> a = new(new[] { "a", "abc", "abcde", "abcdef", "abcdefg" });

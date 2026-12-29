@@ -4,6 +4,8 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
+using BizHawk.Common.CollectionExtensions;
+
 namespace BizHawk.Emulation.Common
 {
 	/// <summary>
@@ -46,7 +48,7 @@ namespace BizHawk.Emulation.Common
 					return _systemBus;
 				}
 
-				return this.FirstOrDefault(x => x.Name == "System Bus") ?? MainMemory;
+				return this.FirstOrDefault(x => x.Name == "System Bus", MainMemory);
 			}
 
 			set => _systemBus = value;

@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
+using BizHawk.Common.CollectionExtensions;
 using BizHawk.Emulation.Common;
 
 namespace BizHawk.Emulation.Cores.Computers.Commodore64
@@ -31,8 +32,9 @@ namespace BizHawk.Emulation.Cores.Computers.Commodore64
 
 			set
 			{
-				var currentSelectedDisassemblable = _selectedDisassemblable;
-				_selectedDisassemblable = GetAvailableDisassemblables().FirstOrDefault(d => d.Cpu == value) ?? currentSelectedDisassemblable;
+				_selectedDisassemblable = GetAvailableDisassemblables().FirstOrDefault(
+					d => d.Cpu == value,
+					defaultValue: _selectedDisassemblable);
 				_selectedDebuggable = _selectedDisassemblable as IDebuggable;
 			}
 		}

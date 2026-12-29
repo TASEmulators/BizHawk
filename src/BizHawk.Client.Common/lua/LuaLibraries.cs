@@ -9,6 +9,7 @@ using NLua;
 using NLua.Native;
 
 using BizHawk.Common;
+using BizHawk.Common.CollectionExtensions;
 using BizHawk.Common.StringExtensions;
 using BizHawk.Emulation.Common;
 
@@ -22,7 +23,7 @@ namespace BizHawk.Client.Common
 		{
 			var libraryDesc = type.GetCustomAttributes(typeof(DescriptionAttribute), false).Cast<DescriptionAttribute>()
 				.Select(static descAttr => descAttr.Description)
-				.FirstOrDefault() ?? string.Empty;
+				.FirstOrDefault(defaultValue: string.Empty);
 			if (instance != null) _lua.NewTable(name);
 			foreach (var method in type.GetMethods())
 			{
